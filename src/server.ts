@@ -1,5 +1,6 @@
-import app, { initDatabase } from "./app";
+import app from "./app";
 import { config } from "./config/env";
+import { initDatabase } from "./utils/initDB";
 
 
 const PORT = config.port;
