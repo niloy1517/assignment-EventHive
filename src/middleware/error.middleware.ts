@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
 import { AppError } from "../utils/AppError";
+import jwt from "jsonwebtoken";
 
 export const globalErrorHandler = (
   err: any,
@@ -11,7 +12,7 @@ export const globalErrorHandler = (
   let statusCode = 500;
   let message = "Internal server error";
   let errors: Record<string, string[]> | undefined = undefined;
-
+  console.log(err);
   if (err instanceof ZodError) {
     statusCode = 400;
     message = "Validation failure";
@@ -26,10 +27,12 @@ export const globalErrorHandler = (
 
       errors![fieldName].push(issue.message);
     });
+  } else if (err instanceof jwt.JsonWebTokenError) {
+    statusCode = 401;
+    message = "Unauthorized access";
   }
 
-
-  if(err instanceof AppError) {
+  if (err instanceof AppError) {
     statusCode = err.statusCode;
     message = err.message;
   }

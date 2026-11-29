@@ -1,4 +1,4 @@
-import z, { date } from "zod";
+import z from "zod";
 
 const nameRule = z
   .string({ error: "Name is required" })

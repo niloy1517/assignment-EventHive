@@ -11,3 +11,4 @@ export interface LoginResponse {
   token: string;
   user: Omit<User, "created_at" | "updated_at">;
 }
+

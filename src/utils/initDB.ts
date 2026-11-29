@@ -19,7 +19,7 @@ export const initDatabase = async () => {
                 id SERIAL PRIMARY KEY,
                 title VARCHAR(200) NOT NULL,
                 description TEXT NOT NULL,
-                category VARCHAR(100) NOT NULL,
+                category VARCHAR(50) NOT NULL,
                 date TIMESTAMP NOT NULL,
                 location VARCHAR(255) NOT NULL,
                 total_seats INT NOT NULL CHECK (total_seats > 0),
