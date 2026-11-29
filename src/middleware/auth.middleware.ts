@@ -46,10 +46,10 @@ export const auth = (...roles: string[]) => {
         id: decoded.id,
         role: decoded.role
       }
+
+      next();
     } catch (error) {
       next(error);
     }
-
-     next();
   };
 };
