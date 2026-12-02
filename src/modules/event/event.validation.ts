@@ -19,7 +19,8 @@ export const createEventSchema = z.object({
     .max(50, "Category cannot exceed 50 characters"),
 
   date: z.iso.datetime({
-    error: "Valid ISO date and time is required (e.g., 2026-12-10T10:00:00.000Z)",
+    error:
+      "Valid ISO date and time is required (e.g., 2026-12-10T10:00:00.000Z)",
   }),
 
   location: z
@@ -34,10 +35,31 @@ export const createEventSchema = z.object({
 
   price: z
     .number({ error: "Price is required" })
-    .min(0, "Price cannot be negative"),
+    .min(0, "Price cannot be negative")
 });
 
 export const updateEventSchema = createEventSchema.partial();
 
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
+
+export const getEventsQuerySchema = z.object({
+  search: z
+    .string()
+    .toLowerCase()
+    .trim()
+    .max(150, { message: "Search query cannot exceed 150 characters" })
+    .optional()
+});
+
+export type GetEventsQueryInput = z.infer<typeof getEventsQuerySchema>;
+
+export const getSingleEventSchema = z.object({
+  id: z.coerce
+    .number({ error: "Invalid id" })
+    .int("Invalid id")
+    .positive("Invalid id")
+    .max(2147483647, "Invalid id")
+});
+
+export type GetSingleEventInput = z.infer<typeof getSingleEventSchema>;

@@ -7,9 +7,9 @@ export const auth = (...roles: string[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
       const authHeader = req.headers.authorization;
-
+      
       if (!authHeader) {
-        throw new AppError({
+        throw new AppError({ 
           statusCode: 401,
           message: "Unauthorized access.",
         });
@@ -25,7 +25,7 @@ export const auth = (...roles: string[]) => {
           message: "Unauthorized access.",
         });
       }
-
+ 
       const decoded = jwt.verify(token, config.jwt_secret) as JwtPayload;
 
       if(!decoded || !decoded.id || !decoded.role) {

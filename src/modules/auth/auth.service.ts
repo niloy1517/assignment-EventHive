@@ -40,8 +40,6 @@ export const createUser = async (payload: SignupInput): Promise<User> => {
 };
 
 
-
-
 export const loginUser = async (payload: LoginInput): Promise<LoginResponse> => {
   const { email, password } = payload;
 
@@ -58,7 +56,7 @@ export const loginUser = async (payload: LoginInput): Promise<LoginResponse> => 
     password,
     result.rows[0].password,
   );
-
+ 
   if (!isPasswordMatched) {
     throw new AppError({statusCode: 401, message: "Invalid email or password"});
   }

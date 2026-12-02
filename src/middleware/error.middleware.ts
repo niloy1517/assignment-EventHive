@@ -12,10 +12,10 @@ export const globalErrorHandler = (
   let statusCode = 500;
   let message = "Internal server error";
   let errors: Record<string, string[]> | undefined = undefined;
-  console.log(err);
+
   if (err instanceof ZodError) {
     statusCode = 400;
-    message = "Validation failure";
+    message = "Validation Error";
     errors = {};
 
     err.issues.forEach((issue) => {
