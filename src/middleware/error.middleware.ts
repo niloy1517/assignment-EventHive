@@ -13,6 +13,11 @@ export const globalErrorHandler = (
   let message = "Internal server error";
   let errors: Record<string, string[]> | undefined = undefined;
 
+  if (err instanceof SyntaxError && "body" in err) {
+    statusCode = 404;
+    message = "Invalid JSON format in request body";
+  }
+
   if (err instanceof ZodError) {
     statusCode = 400;
     message = "Validation Error";

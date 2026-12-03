@@ -23,11 +23,7 @@ const signup = async (
   }
 };
  
-const login = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> => {
+const login = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const result: LoginResponse = await authService.loginUser(req.body);
 

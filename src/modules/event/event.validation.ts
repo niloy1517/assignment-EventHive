@@ -38,7 +38,9 @@ export const createEventSchema = z.object({
     .min(0, "Price cannot be negative")
 });
 
-export const updateEventSchema = createEventSchema.partial();
+export const updateEventSchema = createEventSchema.partial().refine((data) => Object.values(data).some(dt => dt !== undefined), {
+  error: "At least one field required"
+});
 
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
@@ -54,7 +56,7 @@ export const getEventsQuerySchema = z.object({
 
 export type GetEventsQueryInput = z.infer<typeof getEventsQuerySchema>;
 
-export const getSingleEventSchema = z.object({
+export const eventIdParamSchema = z.object({
   id: z.coerce
     .number({ error: "Invalid id" })
     .int("Invalid id")
@@ -62,4 +64,4 @@ export const getSingleEventSchema = z.object({
     .max(2147483647, "Invalid id")
 });
 
-export type GetSingleEventInput = z.infer<typeof getSingleEventSchema>;
+export type EventIdParamInput = z.infer<typeof eventIdParamSchema>;

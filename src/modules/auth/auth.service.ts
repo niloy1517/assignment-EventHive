@@ -40,6 +40,9 @@ export const createUser = async (payload: SignupInput): Promise<User> => {
 };
 
 
+
+
+
 export const loginUser = async (payload: LoginInput): Promise<LoginResponse> => {
   const { email, password } = payload;
 
@@ -82,6 +85,10 @@ export const loginUser = async (payload: LoginInput): Promise<LoginResponse> => 
     },
   };
 };
+
+
+
+
 
 export const authService = {
   createUser,

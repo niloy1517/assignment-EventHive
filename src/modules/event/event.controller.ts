@@ -3,11 +3,7 @@ import { eventService } from "./event.service";
 import { sendResponse } from "../../utils/sendResponse";
 import { AppError } from "../../utils/AppError";
 
-const createEvent = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> => {
+const createEvent = async (req: Request,res: Response, next: NextFunction): Promise<void> => {
   try {
     const userId = req.user?.id;
 
@@ -28,11 +24,7 @@ const createEvent = async (
   }
 };
 
-const getAllEvents = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> => {
+const getAllEvents = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const { search } = res.locals.query;
     const events = await eventService.getAllEvents(search);
@@ -68,11 +60,23 @@ const getSingleEvent = async (
   }
 };
 
-const updateEvent = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) => {};
+const updateEvent = async (req: Request, res: Response, next: NextFunction) => {
+   try {
+    const eventId = Number(req.params.id);
+    const organizerId = req.user?.id;
+
+    const event = await eventService.updateEvent(eventId, organizerId, req.body);
+
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Event updated successfully",
+      data: event,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 
 const deleteEvent = async (
   req: Request,
