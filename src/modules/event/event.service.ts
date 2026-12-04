@@ -93,7 +93,7 @@ const updateEvent = async (
     await client.query("BEGIN");
 
     const result = await client.query(
-      `SELECT organizer_id, total_seats, available_seats FROM events WHERE id = $1 FOR UPDATE`,
+      `SELECT organizer_id FROM events WHERE id = $1 FOR UPDATE`,
       [eventId],
     );
 

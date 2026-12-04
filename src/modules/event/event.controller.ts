@@ -60,7 +60,7 @@ const getSingleEvent = async (
   }
 };
 
-const updateEvent = async (req: Request, res: Response, next: NextFunction) => {
+const updateEvent = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
    try {
     const eventId = Number(req.params.id);
     const organizerId = req.user?.id;
@@ -82,7 +82,7 @@ const deleteEvent = async (
   req: Request,
   res: Response,
   next: NextFunction,
-) => {
+): Promise<void> => {
   try {
     const eventId = Number(req.params.id);
     const organizerId = req.user?.id;

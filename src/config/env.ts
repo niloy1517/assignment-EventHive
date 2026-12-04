@@ -11,7 +11,7 @@ export const config = {
     port: process.env.PORT || 3000,
     node_env: process.env.NODE_ENV,
     database: {
-        connection_string: process.env.DATABASE_URL as string
+        connection_string: process.env.DATABASE_URL_POOLED as string
     },
 
     jwt_secret: process.env.JWT_SECRET as string,

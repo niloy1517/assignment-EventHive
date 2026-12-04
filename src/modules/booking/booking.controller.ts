@@ -3,7 +3,7 @@ import { bookingService } from "./booking.service";
 import { sendResponse } from "../../utils/sendResponse";
 import { AppError } from "../../utils/AppError";
 
-const createBooking = async (req: Request,res: Response, next: NextFunction) => {
+const createBooking = async (req: Request,res: Response, next: NextFunction): Promise<void> => {
   try {
     const userId = req.user?.id;
 
