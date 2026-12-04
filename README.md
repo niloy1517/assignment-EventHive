@@ -3,7 +3,7 @@
 A RESTful backend API built with **Node.js**, **Express**, **TypeScript**, and **PostgreSQL (NeonDB)** for managing events, user authentication, and ticket bookings with transaction-safe seat management.
 
 ## Live Deployment
-- **Live API Base URL:** `https://vercel.app`
+- **Live API Base URL:** `https://event-hive-brown.vercel.app/`
 
 ---
 
@@ -31,7 +31,7 @@ A RESTful backend API built with **Node.js**, **Express**, **TypeScript**, and *
 
 | Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
-| `POST` | `/api/v1/auth/register` | Public | Register a new user (`organizer` or `attendee`) |
+| `POST` | `/api/v1/auth/signup` | Public | Signup a new user (`organizer` or `attendee`) |
 | `POST` | `/api/v1/auth/login` | Public | Login and receive a JWT token |
 
 ### Events
