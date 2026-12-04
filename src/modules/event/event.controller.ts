@@ -82,7 +82,23 @@ const deleteEvent = async (
   req: Request,
   res: Response,
   next: NextFunction,
-) => {};
+) => {
+  try {
+    const eventId = Number(req.params.id);
+    const organizerId = req.user?.id;
+
+    const result = await eventService.deleteEvent(eventId, organizerId);
+
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Event deleted successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error)
+  }
+};
 
 export const eventController = {
   createEvent,

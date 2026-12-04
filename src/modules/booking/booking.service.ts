@@ -102,7 +102,6 @@ const getBookingsIntoDB = async (
 };
 
 
-
 const cancelBookingIntoDB = async (userId: number, bookingId: number): Promise<CancelBookingResponse> => {
   const client = await pool.connect();
   try {
@@ -163,7 +162,7 @@ const cancelBookingIntoDB = async (userId: number, bookingId: number): Promise<C
     ]);
 
     const updateResult = await client.query(
-      `UPDATE bookings SET status = $1 WHERE id = $2 RETURNING *`,
+      `UPDATE bookings SET status = $1, updated_at = NOW() WHERE id = $2 RETURNING *`,
       ["cancelled", bookingId],
     );
 

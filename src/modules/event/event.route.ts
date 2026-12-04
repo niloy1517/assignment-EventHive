@@ -43,4 +43,6 @@ eventRoute.patch(
   eventController.updateEvent,
 );
 
+eventRoute.delete("/:id", auth(USER_ROLE.organizer), validateRequest(eventIdParamSchema, "params"), eventController.deleteEvent)
+
 export default eventRoute;

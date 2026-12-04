@@ -157,7 +157,50 @@ const updateEvent = async (
   }
 };
 
-const deleteEvent = async (eventId: number, organizerId: number) => {};
+const deleteEvent = async (eventId: number, organizerId: number): Promise<null> => {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+
+    const result = await client.query(`SELECT organizer_id FROM events WHERE id = $1 FOR UPDATE`, [eventId]);
+
+  if(result.rowCount === 0) {
+    throw new AppError({
+      statusCode: 404,
+      message: "Event not found"
+    })
+  }
+
+  const {organizer_id} = result.rows[0];
+
+  if(organizerId !== organizer_id) {
+    throw new AppError({
+      statusCode: 403,
+      message: "Not the owner"
+    })
+  }
+
+  const confirmed_bookings = await client.query(`SELECT 1 FROM bookings WHERE event_id = $1 AND status = $2`, [eventId, 'confirmed']);
+
+  if(confirmed_bookings.rowCount !== 0) {
+    throw new AppError({
+      statusCode: 400,
+      message: "Event has confirmed bookings"
+    })
+  }
+
+  await client.query(`DELETE FROM events WHERE id = $1`, [eventId]);
+
+  await client.query('COMMIT');
+  
+  return null;
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
+};
 
 export const eventService = {
   createEvent,
