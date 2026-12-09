@@ -9,7 +9,7 @@ const signup = async (
   res: Response,
   next: NextFunction,
 ): Promise<void> => {
-  try {
+  try { 
     const newUser = await authService.createUser(req.body);
 
     sendResponse(res, {

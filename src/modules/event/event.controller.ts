@@ -24,6 +24,12 @@ const createEvent = async (req: Request,res: Response, next: NextFunction): Prom
   }
 };
 
+
+
+
+
+
+
 const getAllEvents = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const { search } = res.locals.query;

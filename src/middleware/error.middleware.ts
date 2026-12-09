@@ -3,6 +3,11 @@ import { ZodError } from "zod";
 import { AppError } from "../utils/AppError";
 import jwt from "jsonwebtoken";
 
+interface ErrorItem {
+  field: string;
+  message: string;
+}
+
 export const globalErrorHandler = (
   err: any,
   req: Request,
@@ -11,27 +16,21 @@ export const globalErrorHandler = (
 ) => {
   let statusCode = 500;
   let message = "Internal server error";
-  let errors: Record<string, string[]> | undefined = undefined;
+  let errors: ErrorItem[] | undefined = undefined;
 
   if (err instanceof SyntaxError && "body" in err) {
-    statusCode = 404;
+    statusCode = 400;
     message = "Invalid JSON format in request body";
   }
 
   if (err instanceof ZodError) {
     statusCode = 400;
     message = "Validation Error";
-    errors = {};
-
-    err.issues.forEach((issue) => {
-      let fieldName = issue.path.join(",") || "field";
-
-      if (!errors![fieldName]) {
-        errors![fieldName] = [];
-      }
-
-      errors![fieldName].push(issue.message);
-    });
+    
+    errors = err.issues.map((issue) => ({
+      field: String(issue.path[issue.path.length - 1] || "field"),
+      message: issue.message,
+    }));
   } else if (err instanceof jwt.JsonWebTokenError) {
     statusCode = 401;
     message = "Unauthorized access";

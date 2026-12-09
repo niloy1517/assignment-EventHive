@@ -14,7 +14,7 @@ const createEvent = async (
         INSERT INTO events (
           title,
           description,
-          category,
+          category, 
           date,
           location,
           total_seats,
